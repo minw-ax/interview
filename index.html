@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sabrina · Camp 面试题库</title>
+<style>
+  :root{
+    --bg:#faf7f2;
+    --ink:#22302c;
+    --muted:#6b7a75;
+    --green:#2f5d50;
+    --green-soft:#e7efe9;
+    --clay:#c96a4b;
+    --clay-soft:#fbeee9;
+    --line:#e5ded3;
+    --card:#ffffff;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(34,48,44,.05),0 8px 24px rgba(34,48,44,.06);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---------- Header ---------- */
+  .top{
+    position:sticky;top:0;z-index:20;
+    background:rgba(250,247,242,.92);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+    padding:16px 20px 12px;
+  }
+  .brand{display:flex;align-items:center;gap:12px;max-width:1080px;margin:0 auto}
+  .logo{
+    width:44px;height:44px;flex:none;
+    display:grid;place-items:center;
+    font-size:22px;
+    background:var(--green-soft);
+    border-radius:12px;
+  }
+  .brand h1{font-size:17px;margin:0;letter-spacing:.2px}
+  .brand p{margin:2px 0 0;font-size:12px;color:var(--muted)}
+
+  .search-wrap{max-width:1080px;margin:12px auto 0}
+  #search{
+    width:100%;
+    padding:11px 14px;
+    font-size:14px;
+    font-family:inherit;
+    color:var(--ink);
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    outline:none;
+    transition:.18s;
+  }
+  #search:focus{border-color:var(--green);box-shadow:0 0 0 3px var(--green-soft)}
+
+  .chips{
+    max-width:1080px;margin:10px auto 0;
+    display:flex;gap:8px;overflow-x:auto;
+    padding-bottom:2px;scrollbar-width:none;
+  }
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:none;
+    font-family:inherit;
+    font-size:13px;
+    padding:6px 14px;
+    border-radius:999px;
+    border:1px solid var(--line);
+    background:var(--card);
+    color:var(--muted);
+    cursor:pointer;
+    transition:.16s;
+    white-space:nowrap;
+  }
+  .chip:hover{border-color:#c9c2b5}
+  .chip.on{background:var(--green);border-color:var(--green);color:#fff}
+
+  /* ---------- Grid ---------- */
+  main{max-width:1080px;margin:0 auto;padding:22px 20px 60px}
+  .count{font-size:12px;color:var(--muted);margin:0 0 12px 2px}
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(232px,1fr));
+    gap:12px;
+  }
+  .card{
+    display:block;width:100%;text-align:left;
+    font-family:inherit;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:16px 16px 14px;
+    cursor:pointer;
+    transition:transform .16s,box-shadow .16s,border-color .16s;
+    color:var(--ink);
+  }
+  .card:hover{
+    transform:translateY(-2px);
+    box-shadow:var(--shadow);
+    border-color:#d6cec1;
+  }
+  .card:active{transform:translateY(0)}
+  .card .cat{
+    display:inline-block;
+    font-size:11px;
+    color:var(--green);
+    background:var(--green-soft);
+    padding:2px 8px;
+    border-radius:999px;
+    margin-bottom:8px;
+  }
+  .card .kw{display:block;font-size:15px;font-weight:600;margin-bottom:4px}
+  .card .q{display:block;font-size:12.5px;color:var(--muted);line-height:1.45}
+  .empty{text-align:center;color:var(--muted);font-size:14px;padding:40px 0}
+
+  /* ---------- Detail ---------- */
+  #detail{max-width:760px;margin:0 auto;padding:26px 20px 80px}
+  .back{
+    font-family:inherit;font-size:13px;
+    background:none;border:none;color:var(--green);
+    padding:6px 0;cursor:pointer;font-weight:600;
+  }
+  .back:hover{text-decoration:underline}
+  .detail-head{margin:18px 0 0}
+  .detail-head .cat{
+    display:inline-block;font-size:11px;
+    color:var(--green);background:var(--green-soft);
+    padding:2px 9px;border-radius:999px;
+  }
+  .detail-head h2{
+    font-size:20px;line-height:1.4;
+    margin:10px 0 6px;letter-spacing:.1px;
+  }
+  .kw-line{font-size:13px;color:var(--muted);margin:0}
+
+  .tip{
+    margin:20px 0 0;
+    background:var(--clay-soft);
+    border-left:3px solid var(--clay);
+    border-radius:0 12px 12px 0;
+    padding:12px 16px;
+    font-size:13.5px;
+    color:#7a4a37;
+  }
+  .tip b{display:block;margin-bottom:2px;font-size:13px;color:var(--clay)}
+
+  .answer{
+    margin-top:20px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:20px 22px;
+    box-shadow:var(--shadow);
+  }
+  .answer p{margin:0 0 12px;font-size:15px;line-height:1.75}
+  .answer p:last-child{margin-bottom:0}
+
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .btn{
+    font-family:inherit;font-size:13.5px;
+    padding:10px 18px;border-radius:10px;
+    cursor:pointer;transition:.16s;border:1px solid var(--line);
+    background:var(--card);color:var(--ink);
+  }
+  .btn:hover{border-color:#c9c2b5}
+  .btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+  .btn.primary:hover{background:#274f44}
+  .btn:disabled{opacity:.4;cursor:default}
+  .spacer{flex:1}
+
+  footer{
+    text-align:center;font-size:12px;color:var(--muted);
+    padding:0 20px 40px;
+  }
+
+  @media (max-width:560px){
+    .top{padding:12px 14px 10px}
+    .brand h1{font-size:15px}
+    .brand p{font-size:11px}
+    main{padding:16px 14px 40px}
+    .grid{grid-template-columns:1fr 1fr;gap:9px}
+    .card{padding:12px 12px 11px}
+    .card .kw{font-size:13.5px}
+    .card .q{font-size:11.5px}
+    .card .cat{font-size:10px;margin-bottom:6px}
+    #detail{padding:18px 14px 60px}
+    .detail-head h2{font-size:17px}
+    .answer{padding:16px 15px}
+    .answer p{font-size:14.5px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <div class="logo">⛺</div>
+    <div>
+      <h1>Camp 面试题库</h1>
+      <p>Sabrina · 缅因全女营 · 点关键词看答案</p>
+    </div>
+  </div>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="搜关键词，比如：想家 / 射箭 / 霸凌 / 自我介绍">
+  </div>
+  <nav class="chips" id="chips"></nav>
+</header>
+
+<main id="home">
+  <p class="count" id="count"></p>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>没有匹配的题，换个词试试。</p>
+</main>
+
+<section id="detail" hidden></section>
+
+<footer>答案都是口语版，念两遍就能说 · 别背，记框架就好</footer>
+
+<script>
+/* =========================================================
+   数据：cat 分类 / kw 关键词 / q 英文问题 / tip 中文提示 / a 英文答案
+   ========================================================= */
+const DATA = [
+  /* ---------- 个人动机 ---------- */
+  {
+    cat:"个人动机", kw:"自我介绍",
+    q:"Tell me about yourself.",
+    tip:"30 秒版本。顺序：我是谁 → 两年营地 → 我会玩什么 → 为什么适合全女营。别背简历。",
+    a:`Hi, I'm Sabrina. I'm a sophomore at Xiangtan University, but my real thing is working with kids outdoors.
+
+I've been a camp counselor for two summers in Yunnan — one with rural kids, one with a bigger education brand. I play ukulele and guzheng, I'm into hiking and camping, and I'm pretty good at keeping kids safe and having fun at the same time.
+
+I'm really excited about an all-girls camp, because I feel I can be a steady person for girls who need that.`
+  },
+  {
+    cat:"个人动机", kw:"课外生活 / 不谈学习",
+    q:"Tell me about yourself outside of school.",
+    tip:"用简历里的 solo travel 和爬山，很有记忆点。",
+    a:`Outside of school I'm pretty outdoorsy. I've solo-traveled to more than 30 cities and climbed a few 5,000-meter peaks, so I'm comfortable when plans change.
+
+At home I play ukulele and guzheng, and I like photography. I'm easygoing, but I'm the person who stays calm when things get messy.`
+  },
+  {
+    cat:"个人动机", kw:"为什么来营",
+    q:"Why do you want to work at a summer camp?",
+    tip:"三个理由，最后一个回到“孩子”，比说“练英语”更打动人。",
+    a:`Three reasons. I love kids, I love being outdoors, and I'm really interested in American camp culture.
+
+I'm a computer science major, so camp is also a chance to use English in a real, fun way. But honestly the main reason is simple — I've done two summers of camp work and I keep coming back because I like who the kids become by the end.`
+  },
+  {
+    cat:"个人动机", kw:"了解我们营地吗",
+    q:"Do you want to join our camp? Do you know where we are?",
+    tip:"一定要提前看过邮件和官网，说出 Maine + all-girls，面试官会觉得你认真。",
+    a:`Yes, I read the email and looked at your website. I know you're in Maine and it's an all-girls camp.
+
+I'd really like to join. An all-girls environment is actually something I'm excited about, because girls at that age need someone steady to look up to.`
+  },
+  {
+    cat:"个人动机", kw:"最看重的品质",
+    q:"What do you value most in yourself?",
+    tip:"选一个你真有、又能举例的品质。答案用 patience。",
+    a:`Patience. I'm not the loudest person, but I don't panic and I don't rush kids.
+
+When a camper goes quiet or pulls back, I notice it and I stay with it. I think that's the quality I value most in myself.`
+  },
+  {
+    cat:"个人动机", kw:"家人朋友怎么评价你",
+    q:"How would your family and friends describe you?",
+    tip:"独立 + 稳，和你的户外经历对得上。",
+    a:`They'd say I'm independent, patient, and a little quiet at first — but reliable.
+
+I'm the one who plans the trip, and also the one who stays calm when the plan breaks.`
+  },
+  {
+    cat:"个人动机", kw:"最棒的周末",
+    q:"What does your ideal weekend look like?",
+    tip:"别编精致生活，讲你真喜欢的户外就行。",
+    a:`My ideal weekend is outdoors. I'd hike or camp somewhere new, then come back and play ukulele with friends.
+
+I'm happiest when I'm moving and not stuck inside.`
+  },
+  {
+    cat:"个人动机", kw:"让你放松的地方",
+    q:"Is there a place that makes you feel relaxed and happy?",
+    tip:"户外 + 乐器，两个都真实。",
+    a:`Anywhere outdoors — a mountain trail, a lake, a basketball court. I feel most relaxed when I'm moving.
+
+But also my room with my ukulele, honestly.`
+  },
+  {
+    cat:"个人动机", kw:"怎么缓解压力",
+    q:"How do you manage stress?",
+    tip:"三步：动起来、写下来、说出来。简单好记。",
+    a:`I do three things: I move, I write, and I talk to someone.
+
+A run or a walk clears my head. If I'm really stressed I write it down. And I keep in touch with my family a little — not too much, just enough.`
+  },
+  {
+    cat:"个人动机", kw:"看朋友的品质",
+    q:"What qualities do you value most in a friend?",
+    tip:"别答“funny”，答 honesty + consistency 更像成年人。",
+    a:`Honesty and consistency.
+
+I don't need a friend to be fun all the time. I need someone who says what they mean and shows up when it's not convenient.`
+  },
+  {
+    cat:"个人动机", kw:"违反过规则吗",
+    q:"Have you ever broken a rule?",
+    tip:"直接说没有，然后补一句“安全规则我特别认真”，加分。",
+    a:`No, I haven't really broken rules — especially not at camp, because safety rules are there for a reason.
+
+I'm a rule-follower. If I'm not sure about something, I ask first.`
+  },
+  {
+    cat:"个人动机", kw:"被误会过吗",
+    q:"Have you ever been misunderstood?",
+    tip:"小事讲清楚就行，重点是“我会私下说，不让它攒着”。",
+    a:`Yes, once with my roommate in college. She thought I didn't clean, but I had.
+
+I talked to her privately and explained, and it was cleared up. I learned that it's better to say it early instead of letting it sit.`
+  },
+  {
+    cat:"个人动机", kw:"影响过别人吗",
+    q:"Have you ever influenced someone?",
+    tip:"家教那段，一句话讲完，重点在“结果”。",
+    a:`Yes. I tutored a kid who really didn't like English. I didn't push him — I used games and small goals.
+
+Later he started to like it and his grades went up. That's the one I'm most proud of.`
+  },
+  {
+    cat:"个人动机", kw:"调岗 / 换岗位",
+    q:"Would you be open to a different position?",
+    tip:"答案永远是 yes + 我怎么补经验。别说“我只想教射箭”。",
+    a:`Yes, I'm open to it. I've worked with different ages and different activities — crafts, music, outdoor stuff.
+
+If it's new to me, I'll practice first and ask for guidance. I'm flexible.`
+  },
+  {
+    cat:"个人动机", kw:"和谁住 / camper or staff",
+    q:"Would you rather live with campers or with coworkers?",
+    tip:"两个都说好处，最后一句“听营地安排”，稳。",
+    a:`Either is fine.
+
+Living with campers helps me build trust and check on them at night. Living with coworkers helps me rest and communicate with staff. I'll follow whatever the camp needs.`
+  },
+
+  /* ---------- 儿童相处 ---------- */
+  {
+    cat:"儿童相处", kw:"带孩子的经验",
+    q:"Do you have experience working with children?",
+    tip:"这是你最强的一题。一定要讲“安静的孩子”那个细节，别只报年份。",
+    a:`Yes, two summers. The first summer I worked with rural kids in Yunnan, including some who were separated from their families.
+
+I learned to watch the kid who goes quiet, not just the loud ones. One time a girl pulled back from the group, and I just sat with her and didn't push. Later she came back on her own.`
+  },
+  {
+    cat:"儿童相处", kw:"最喜欢孩子的什么",
+    q:"What do you enjoy most about working with children?",
+    tip:"“the quiet shift”这个说法很好用，可以记下来。",
+    a:`The quiet shift. When a kid is scared or shy at first, and then after a few days she joins in — that's the best.
+
+I also love when a build fails and we turn it into "why didn't it work?" instead of "it's broken."`
+  },
+  {
+    cat:"儿童相处", kw:"喜欢的年龄段",
+    q:"What age group would you prefer to work with?",
+    tip:"说 8–12，然后补一句“其他年龄我也带过”，别把门关死。",
+    a:`I'm most comfortable with ages 8 to 12. They still want to play, but they can also talk about what they feel.
+
+But I've worked with younger and older kids too, and I adjust.`
+  },
+  {
+    cat:"儿童相处", kw:"孩子怎么评价你",
+    q:"How would the children you've worked with describe you?",
+    tip:"带一点可爱感，显得你真的和孩子待过。",
+    a:`They'd probably say I'm patient and a little silly.
+
+I'm not the counselor who yells. I'm the one who sits on the floor with them and asks questions.`
+  },
+  {
+    cat:"儿童相处", kw:"面对差异 / diversity",
+    q:"How would you handle diversity?",
+    tip:"关键句：不比较、给安静的孩子一个“入口”。",
+    a:`I'd treat it as normal, not as a problem. Kids come from different families, different speeds, different comfort levels.
+
+I'd give quieter kids a small job so they have a way in, and I'd never compare one kid to another in front of the group.`
+  },
+  {
+    cat:"儿童相处", kw:"孩子捣乱 / 注意力不集中",
+    q:"What if a child keeps acting out or can't focus?",
+    tip:"给任务（give a job）这一招很实用，面试官爱听。",
+    a:`I'd stay calm and not yell. First I'd give a clear, simple instruction.
+
+If it keeps going, I'd give the kid a job — "Can you help me hold this?" A lot of the time they just want attention. If it still continues, I'd talk to my co-counselor and follow the camp's behavior plan.`
+  },
+  {
+    cat:"儿童相处", kw:"不遵守规则",
+    q:"What if a camper doesn't follow the rules?",
+    tip:"安全规则 → 直接停活动，这句话一定要说出来。",
+    a:`I'd remind them once, calmly and clearly. I'd say what the rule is and why it's there.
+
+If it's a safety rule, I'd stop the activity. I wouldn't shame the kid in front of everyone — I'd talk to her privately.`
+  },
+  {
+    cat:"儿童相处", kw:"教技能重要吗",
+    q:"Do you think teaching skills is important?",
+    tip:"答“重要，但不是第一位”，比说“不重要”安全。",
+    a:`Skills matter, but they're not the first thing.
+
+The first thing is that kids feel safe and want to come back. If a girl learns to hold a bow and also learns to keep trying after she misses, that second part lasts longer.`
+  },
+  {
+    cat:"儿童相处", kw:"不同年龄怎么教",
+    q:"How would you adapt your teaching for different age groups?",
+    tip:"同一个活动，不同难度。三句话讲完。",
+    a:`For younger kids: shorter, more games, more demonstration. For older kids: more choice and more challenge.
+
+Same activity, different level. I'd always show it first, then let them try, then give one tip at a time.`
+  },
+  {
+    cat:"儿童相处", kw:"和女孩玩什么 / 会觉得无聊吗",
+    q:"What would you do with the girls? Would you find that boring?",
+    tip:"把摄影、乐器这些你真会的塞进去，别只说“做游戏”。",
+    a:`I'd do crafts, music, outdoor games, photo walks — I do photography, so I could run a "capture the day" activity.
+
+And no, I don't get bored easily. The kids make it different every time, so it never feels the same.`
+  },
+
+  /* ---------- 情景处理 ---------- */
+  {
+    cat:"情景处理", kw:"想家 / 半夜想家",
+    q:"A camper feels homesick at midnight. What would you do?",
+    tip:"顺序：蹲下来 → 认可情绪 → 陪着 → 告诉 co-counselor。别急着“解决”。",
+    a:`I'd sit with her and say, "It's okay to miss home." I wouldn't rush her.
+
+I'd listen, maybe help her write a short letter or do a small quiet thing with her. I'd stay close until she calms down, and I'd tell my co-counselor and the head counselor so we can all keep an eye on her.`
+  },
+  {
+    cat:"情景处理", kw:"不想待了 / 情绪低落",
+    q:"A camper is withdrawn and says she doesn't want to stay. What's your first move?",
+    tip:"“我不会答应保密”这句很关键，说明你知道边界。",
+    a:`I'd take it seriously, not brush it off. I'd ask open questions — "What part feels hard?"
+
+Sometimes it's one small thing, like a friend or the schedule. I'd help her find one thing to look forward to that day. If it keeps going, I'd report it to the head counselor. I wouldn't promise to keep it a secret.`
+  },
+  {
+    cat:"情景处理", kw:"霸凌 / 欺负人",
+    q:"What would you do if you saw a camper bullying another camper?",
+    tip:"先保护被欺负的，再私下谈，最后必须 report。",
+    a:`I'd stop it right away and make sure the kid being bullied is safe. I'd talk to her first.
+
+Then I'd talk to the other kid privately — calm, clear, no shaming. I'd say that behavior is not okay. Then I'd report it to my head counselor and follow up. I would never just ignore it.`
+  },
+  {
+    cat:"情景处理", kw:"扔东西到湖里",
+    q:"A camper takes someone's things and throws them in the lake. What do you do?",
+    tip:"当场制止 + 私下谈 + 让她自己承担后果（找回/道歉）。",
+    a:`I'd stop it immediately. I'd talk to the kid privately: "That's not okay. It makes someone else feel unsafe."
+
+I'd help fix it — get the item back or replace it, and have her apologize if that's appropriate. Then I'd report it. I'd also talk with the whole group about respect, without naming names.`
+  },
+  {
+    cat:"情景处理", kw:"争同一个东西",
+    q:"What if two children were arguing over the same item?",
+    tip:"不当裁判，当引导者。定时器 / 再找一个，都很具体。",
+    a:`I'd stay calm and not take sides. I'd ask each one to say what she wants.
+
+Then we'd find a simple rule — take turns with a timer, or find a second one. The point is they learn to solve it, not just that I solved it.`
+  },
+  {
+    cat:"情景处理", kw:"孩子受伤",
+    q:"What would you do if a child got injured?",
+    tip:"别乱动、先叫护士、陪着、写 incident report，四步齐。",
+    a:`Safety first. I'd check how bad it is, keep her calm, and not move her if it looks serious.
+
+I'd call for the nurse or head staff right away. I'd stay with her and fill out an incident report after. I'd also tell my co-counselor so the rest of the group is covered.`
+  },
+  {
+    cat:"情景处理", kw:"过夜害怕 / campout",
+    q:"What if a child felt scared during an overnight campout?",
+    tip:"先正常化情绪，再给具体的小办法。",
+    a:`I'd normalize it — "A lot of people feel like this the first night."
+
+I'd let her keep a light on or stay a little closer. I'd do a short calm routine, like a story or a quiet song. I wouldn't make fun of her, and I wouldn't force her to be brave alone.`
+  },
+  {
+    cat:"情景处理", kw:"搭档太累 / co-counselor",
+    q:"Your co-counselor is exhausted and refuses to help. What would you do?",
+    tip:"先接管，再私聊分工。不甩锅，也不自己硬扛。",
+    a:`I'd check if she's okay first. If she's really exhausted, I'd say, "You take a break, I'll handle this one."
+
+Then later, when it's calm, I'd talk to her privately about how we split things better. It's not about blaming — it's about the kids being safe and both of us being okay.`
+  },
+  {
+    cat:"情景处理", kw:"和同事有矛盾",
+    q:"What would you do if you had a conflict with a coworker?",
+    tip:"顺序：私下 → 先听 → 再表达 → 一起找方案 → 不行才找领导。",
+    a:`I'd talk to them privately, not in front of kids. I'd listen first, then say what I feel.
+
+Then we'd find a solution together. If we really can't, I'd ask the head counselor. But I'm pretty good at handling things myself.`
+  },
+  {
+    cat:"情景处理", kw:"只有你一个中国人",
+    q:"You're the only Chinese staff member. How do you handle a bad mood?",
+    tip:"“I've traveled alone a lot”这句是你的真实底气，一定要用。",
+    a:`I'd accept that it's normal — I'm far from home.
+
+I'd keep in touch with my family a little, but not too much. I'd move — go for a run or play something. And I'd talk to my co-counselor instead of keeping it inside. I've traveled alone a lot, so I know how to handle being the only one.`
+  },
+
+  /* ---------- 技能与安全 ---------- */
+  {
+    cat:"技能与安全", kw:"射箭安全措施",
+    q:"What safety measures would you take during archery?",
+    tip:"规则 + 检查器材 + 全程盯着 + 有人违规就停。",
+    a:`First, clear rules: only shoot when I say go, never point a bow at anyone, keep arrows down until it's time, and stay behind the line.
+
+I'd check the equipment before we start. I'd watch every kid closely, and I'd stop the whole activity if someone isn't following the rules. Safety is not something I'd be relaxed about.`
+  },
+  {
+    cat:"技能与安全", kw:"射箭基础规则",
+    q:"What basic safety rules would you set before archery?",
+    tip:"四条，说慢一点，一条一条数。",
+    a:`Four rules. Listen for the signal. Shoot only at the target. Never go get arrows until I say it's clear. And if something feels wrong, put the bow down and tell me.
+
+I'd say them every single time, not just the first day.`
+  },
+  {
+    cat:"技能与安全", kw:"第一次拿弓的孩子",
+    q:"How would you teach a child who has never held a bow?",
+    tip:"一步一步，最后加一句“一次只给一个提示”，很专业。",
+    a:`Safety first. Then I'd show them slowly: stand, hold, pull, aim, release.
+
+I'd start them close to the target so they get a small win. One tip at a time — not ten. And I'd keep my voice calm so they don't feel pressured.`
+  },
+  {
+    cat:"技能与安全", kw:"总射不中 / 沮丧",
+    q:"A 10-year-old keeps missing and gets frustrated. What do you do?",
+    tip:"只改一个小地方 + 把靶子拉近，制造一次成功。",
+    a:`I'd say, "It's okay, everyone starts like this."
+
+I'd fix one small thing — maybe her stance or her aim — not everything at once. I'd move her closer so she can get a hit. Then I'd celebrate the small progress, not just the target.`
+  },
+  {
+    cat:"技能与安全", kw:"三周射箭目标",
+    q:"How would you set goals for a three-week archery program?",
+    tip:"一周一个主题，最后一句讲“怎么加难度”。",
+    a:`Week one: safety and basic form. Week two: consistency — same form every time, short distance. Week three: a little distance or a small game.
+
+When they improve, I'd move them back or add a challenge, but keep it fun. Small goals keep them motivated better than big ones.`
+  },
+  {
+    cat:"技能与安全", kw:"射箭证书 / 经验",
+    q:"Do you have an archery certificate? Have you taught archery?",
+    tip:"没证书就诚实说“没有正式证书”，但补上“我会先练熟、先学安全、请老员工看着”。",
+    a:`I've done archery myself, but I don't have a formal teaching certificate yet.
+
+I'm a quick learner. I'd practice first, learn the safety rules really well, and ask an experienced staff member to watch me the first time. I'm very willing to learn.`
+  },
+  {
+    cat:"技能与安全", kw:"能教什么活动",
+    q:"What activities can you teach?",
+    tip:"把你真会的都报出来：手工、音乐、摄影、户外游戏、射箭、网球。",
+    a:`Crafts, music — I play ukulele and guzheng — photography, outdoor games, and basic archery and tennis.
+
+I'm also happy to help with anything that needs an extra pair of hands.`
+  },
+  {
+    cat:"技能与安全", kw:"教技能的经验",
+    q:"Do you have experience teaching a child a skill?",
+    tip:"“show → try → one tip”这个三步法，任何技能题都能套。",
+    a:`Yes. I've taught crafts and basic sports at camp, and I tutored English one-on-one.
+
+I learned that you have to show it, then let them try, then give one tip — not a lecture.`
+  },
+  {
+    cat:"技能与安全", kw:"Drama / 舞台剧",
+    q:"How would you organize a full stage play at the end of a session?",
+    tip:"核心句：不是要完美演出，是要每个女孩都有属于自己的那一刻。",
+    a:`I'd keep it simple and make sure every kid has a part.
+
+I play ukulele and guzheng, so I could handle music. Older kids can take bigger roles; younger kids can do group scenes, props, or simple lines. I'd practice in small pieces, not all at once.
+
+The goal isn't a perfect show — it's that every girl feels included and proud.`
+  },
+  {
+    cat:"技能与安全", kw:"技能展示 / 现场演示",
+    q:"Can you show me a basic skill right now?",
+    tip:"别慌，选一个最有把握的：网球动作或弹一段琴都行，边说边做。",
+    a:`Sure. I can show you a basic tennis swing, or play a short piece on the ukulele.
+
+I'd keep it simple and explain what I'm doing while I do it — that's how I'd teach it to a kid too.`
+  }
+];
+
+/* =========================================================
+   渲染逻辑
+   ========================================================= */
+const $grid   = document.getElementById('grid');
+const $chips  = document.getElementById('chips');
+const $home   = document.getElementById('home');
+const $detail = document.getElementById('detail');
+const $search = document.getElementById('search');
+const $count  = document.getElementById('count');
+const $empty  = document.getElementById('empty');
+
+const CATS = ['全部', '个人动机', '儿童相处', '情景处理', '技能与安全'];
+let curCat = '全部';
+let curKw  = '';
+let homeScroll = 0;
+
+/* --- 分类按钮 --- */
+CATS.forEach(c => {
+  const b = document.createElement('button');
+  b.className = 'chip' + (c === '全部' ? ' on' : '');
+  b.textContent = c;
+  b.onclick = () => {
+    curCat = c;
+    [...$chips.children].forEach(x => x.classList.toggle('on', x.textContent === c));
+    renderGrid();
+  };
+  $chips.appendChild(b);
+});
+
+/* --- 关键词过滤 --- */
+$search.addEventListener('input', e => {
+  curKw = e.target.value.trim().toLowerCase();
+  renderGrid();
+});
+
+/* --- 网格渲染 --- */
+function renderGrid() {
+  const list = DATA.map((d, i) => ({ d, i })).filter(({ d }) => {
+    const catOk = curCat === '全部' || d.cat === curCat;
+    const kwOk  = !curKw ||
+      (d.kw + d.q + d.a + d.cat).toLowerCase().includes(curKw);
+    return catOk && kwOk;
+  });
+
+  $grid.innerHTML = list.map(({ d, i }) => `
+    <button class="card" data-i="${i}">
+      <span class="cat">${d.cat}</span>
+      <span class="kw">${d.kw}</span>
+      <span class="q">${d.q}</span>
+    </button>
+  `).join('');
+
+  $count.textContent = `共 ${list.length} 题`;
+  $empty.hidden = list.length !== 0;
+
+  $grid.querySelectorAll('.card').forEach(card => {
+    card.onclick = () => { location.hash = 'q' + card.dataset.i; };
+  });
+}
+
+/* --- 详情页 --- */
+function showDetail(i) {
+  const d = DATA[i];
+  if (!d) return;
+
+  const paras = d.a.split('\n\n').map(p => `<p>${p}</p>`).join('');
+
+  $detail.innerHTML = `
+    <button class="back" id="backBtn">← 返回题库</button>
+    <div class="detail-head">
+      <span class="cat">${d.cat}</span>
+      <h2>${d.q}</h2>
+      <p class="kw-line">关键词：${d.kw}</p>
+    </div>
+    <div class="tip"><b>💡 中文提示</b>${d.tip}</div>
+    <div class="answer">${paras}</div>
+    <div class="actions">
+      <button class="btn primary" id="copyBtn">复制英文答案</button>
+      <span class="spacer"></span>
+      <button class="btn" id="prevBtn" ${i === 0 ? 'disabled' : ''}>← 上一题</button>
+      <button class="btn" id="nextBtn" ${i === DATA.length - 1 ? 'disabled' : ''}>下一题 →</button>
+    </div>
+  `;
+
+  document.getElementById('backBtn').onclick = () => { location.hash = ''; };
+  document.getElementById('prevBtn').onclick = () => { if (i > 0) location.hash = 'q' + (i - 1); };
+  document.getElementById('nextBtn').onclick = () => { if (i < DATA.length - 1) location.hash = 'q' + (i + 1); };
+
+  const copyBtn = document.getElementById('copyBtn');
+  copyBtn.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(d.a.replace(/\n\n/g, '\n\n'));
+      copyBtn.textContent = '已复制 ✓';
+      setTimeout(() => copyBtn.textContent = '复制英文答案', 1600);
+    } catch (e) {
+      copyBtn.textContent = '复制失败，请手动选中';
+      setTimeout(() => copyBtn.textContent = '复制英文答案', 1800);
+    }
+  };
+}
+
+/* --- 路由 --- */
+function route() {
+  const m = location.hash.match(/^#q(\d+)$/);
+  if (m && DATA[+m[1]]) {
+    if (!$detail.hidden) {
+      // 已经在详情页，只切换内容
+    } else {
+      homeScroll = window.scrollY;
+    }
+    $home.hidden = true;
+    $detail.hidden = false;
+    showDetail(+m[1]);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  } else {
+    $detail.hidden = true;
+    $home.hidden = false;
+    window.scrollTo({ top: homeScroll, behavior: 'instant' });
+  }
+}
+
+window.addEventListener('hashchange', route);
+renderGrid();
+route();
+</script>
+</body>
+</html>
